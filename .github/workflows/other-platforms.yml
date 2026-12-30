@@ -1,0 +1,25 @@
+name: macOS and Linux (manual)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, name: macOS-universal, script: "bash scripts/build-macos.sh" }
+          - { os: ubuntu-24.04, name: Linux-x64, script: "bash scripts/build-linux.sh --deps" }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: ${{ matrix.script }}
+      - name: Validate the Audio Unit
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          cp -R dist/Quadraphase.component ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar || true
+          auval -v aumi Quad Qdph
+      - uses: actions/upload-artifact@v4
+        with: { name: "Quadraphase-${{ matrix.name }}", path: dist }
