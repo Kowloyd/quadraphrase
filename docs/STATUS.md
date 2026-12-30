@@ -12,9 +12,13 @@ Sekvenceri, koraci, paterni, smjerovi, arpeđatori, generatori, clock, modulacij
 - Izgrađeni VST3 se učitava u JUCE hostu, svira, čuva i vraća stanje.
 - Kod plugina prolazi i GCC i Clang, uključujući varijantu za MIDI effect (samo provjera koda).
 
+## Provjereno (Windows x64)
+
+- GitHub Actions build (windows-2022, MSVC) i oba test programa, uključujući učitavanje izgrađenog VST3 u JUCE hostu.
+
 ## Nije provjereno
 
-- Build za macOS (VST3 i AU) i Windows. Skripte i GitHub workflow su napisani, ali nisu pokretani.
+- Build za macOS (VST3 i AU). Skripta i GitHub workflow su napisani, ali nisu pokretani.
 - `auval` i rad u Logic Pro, Ableton Live, Cubase i Reaper.
 - Rad sa stvarnim MPE instrumentom.
 
